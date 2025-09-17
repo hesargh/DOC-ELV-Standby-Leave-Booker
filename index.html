@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>DOC / ELV Standby & Leave Booker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Your HTML content here -->
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<div class="app">
+  <h2>DOC / ELV Standby & Leave Booker</h2>
+
+  <section class="controls">
+    <div class="row">
+      <label>Start Date:</label>
+      <input id="startDate" type="date">
+      <label>Days:</label>
+      <input id="numDays" type="number" min="1" max="60" value="14">
+      <label>Shift Start:</label>
+      <select id="shiftStart">
+        <option value="Ali">Ali (Day)</option>
+        <option value="Zul">Zul (Day)</option>
+        <option value="Syafiq">Syafiq (Day)</option>
+      </select>
+      <button id="regen">Generate</button>
+      <button id="clearLeaves">Clear All</button>
+      <button id="exportBtn">Save to Excel</button>
+    </div>
+  </section>
+
+  <section class="booker">
+    <h3>Book Leave</h3>
+    <div class="row">
+      <label>Date:</label>
+      <input id="leaveDate" type="date">
+      <label>Person:</label>
+      <select id="leavePerson"></select>
+      <label>Type:</label>
+      <select id="leaveType">
+        <option value="AL">AL</option>
+        <option value="MC">MC</option>
+      </select>
+      <button id="bookBtn">Book</button>
+    </div>
+  </section>
+
+  <section class="event">
+    <h3>Event Days</h3>
+    <div class="row">
+      <label>Date:</label>
+      <input id="eventDate" type="date">
+      <label>Title:</label>
+      <input id="eventTitle" type="text" placeholder="Event Title">
+      <button id="addEventBtn">Add Event</button>
+    </div>
+  </section>
+
+  <section class="layout">
+    <div class="panel">
+      <h3>Schedule</h3>
+      <div id="schedule"></div>
+    </div>
+    <div class="panel">
+      <h3>Booked Leaves</h3>
+      <div id="leavesList"></div>
+      <h3>Events</h3>
+      <div id="eventList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- SheetJS for Excel export -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
